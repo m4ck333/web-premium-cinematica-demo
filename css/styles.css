@@ -1,0 +1,193 @@
+/* =============================================================================
+   Solaria Retreat — styles.css (piloto B1)
+   Hoja NO critica. El CSS critico (tokens, hero, layout base) va inline en
+   index.html para LCP textual rapido. Aqui: el resto de secciones, grano,
+   vignette, modo demo (placeholder) y guarda prefers-reduced-motion.
+
+   Reglas duras:
+   - El estado base (sin JS) muestra TODO el contenido. Las clases .reveal /
+     .m-line empiezan VISIBLES; solo el JS, y solo si no hay reduced-motion,
+     pone estados iniciales (.js-anim) para animar.
+   - Las animaciones del scroll usan solo transform/opacity (en el JS GSAP).
+   ============================================================================= */
+
+/* ---- Textura de grano de pelicula (CSS puro, NO cuenta como asset bitmap) --- */
+/* SVG feTurbulence como data-uri: grano sutil global, da el acabado cinematografico. */
+body::before{
+  content:""; position:fixed; inset:0; z-index:9998; pointer-events:none; opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+}
+
+/* ---- Tipografia de seccion ---- */
+h2{
+  font-family:var(--ff-display); font-weight:500; line-height:1.06; letter-spacing:-.01em;
+  font-size:clamp(2rem,1rem + 3.6vw,4rem); margin:0 0 1.4rem; color:var(--arena);
+}
+h3{font-family:var(--ff-display); font-weight:600; font-size:1.6rem; margin:0 0 .5rem}
+p{margin:0 0 1.1rem}
+section{position:relative}
+
+/* ---- Header / Nav ---- */
+.nav{
+  position:fixed; inset:0 0 auto 0; z-index:100; display:flex; align-items:center;
+  justify-content:space-between; gap:1rem; padding:1.1rem var(--gut);
+  transition:background-color .4s ease, backdrop-filter .4s ease, padding .4s ease;
+}
+.nav.scrolled{background:rgba(20,17,13,.72); backdrop-filter:blur(10px); padding-block:.7rem}
+.nav-links{display:flex; gap:1.8rem}
+.nav-links a{text-decoration:none; font-size:.86rem; letter-spacing:.04em; color:var(--arena-dim);
+  transition:color .3s ease}
+.nav-links a:hover{color:var(--arena)}
+.nav-cta{
+  text-decoration:none; font-size:.84rem; font-weight:500; color:var(--noche);
+  background:var(--solar); padding:.5rem 1.1rem; border-radius:999px;
+  transition:transform .3s ease, background-color .3s ease; will-change:transform;
+}
+.nav-cta:hover{background:var(--solar-2)}
+@media (max-width:760px){
+  .nav-links{display:none}
+}
+
+/* ---- 1 · Manifiesto (fondo noche, tipografia protagonista) ---- */
+.manifiesto{background:var(--noche); padding-block:clamp(6rem,18vh,12rem); text-align:left}
+.manifiesto__text{
+  font-family:var(--ff-display); font-weight:400; font-style:italic;
+  font-size:clamp(1.9rem,1rem + 3.4vw,3.6rem); line-height:1.18; letter-spacing:-.005em;
+  max-width:22ch; margin:0; color:var(--arena);
+}
+.manifiesto__text .m-line{display:block}
+.manifiesto__text .m-line:last-child{color:var(--solar-2)}
+
+/* ---- 2 · Rituales ---- */
+.rituales{background:var(--noche-2); padding-block:clamp(5rem,12vh,9rem); overflow:hidden}
+.rituales__grid{
+  display:grid; gap:clamp(2rem,5vw,5rem); align-items:center;
+  grid-template-columns:minmax(0,0.85fr) minmax(0,1fr);
+}
+.rituales__media{will-change:transform}
+.rituales__copy h2{max-width:14ch}
+.ritual-list{list-style:none; margin:2rem 0 0; padding:0; display:grid; gap:1.6rem}
+.ritual{
+  border-top:1px solid rgba(217,164,65,.28); padding-top:1.2rem;
+  display:grid; grid-template-columns:auto 1fr; column-gap:1.2rem; row-gap:.2rem;
+}
+.ritual__num{
+  grid-row:1 / span 2; font-family:var(--ff-display); font-size:1.5rem; color:var(--solar);
+  font-weight:600; line-height:1;
+}
+.ritual h3{margin:0; align-self:center}
+.ritual p{margin:0; color:var(--arena-dim); max-width:38ch}
+@media (max-width:760px){
+  .rituales__grid{grid-template-columns:1fr}
+}
+
+/* ---- Marco de imagen comun ---- */
+.media-frame{margin:0; overflow:hidden; border-radius:8px; background:var(--noche)}
+.media-frame picture,.media-frame img{display:block; width:100%; height:auto}
+.media-frame img{will-change:transform}
+
+/* ---- 3 · El lugar (parallax multicapa) ---- */
+.lugar{
+  background:var(--noche); padding-block:clamp(7rem,20vh,14rem);
+  display:grid; place-items:center; overflow:hidden; isolation:isolate;
+}
+.lugar__media{
+  position:absolute; inset:0; z-index:-1; display:grid; place-items:center;
+  will-change:transform; opacity:.5;
+}
+.lugar__media .media-frame{
+  width:min(92%,1100px); border-radius:14px;
+  mask-image:radial-gradient(120% 100% at 50% 50%, #000 55%, transparent 100%);
+  -webkit-mask-image:radial-gradient(120% 100% at 50% 50%, #000 55%, transparent 100%);
+}
+.lugar__copy{
+  position:relative; max-width:46rem; text-align:center; will-change:transform;
+  background:radial-gradient(120% 130% at 50% 50%, rgba(20,17,13,.78) 40%, transparent 100%);
+  padding:clamp(2rem,6vw,5rem);
+}
+.lugar__copy p{color:var(--arena-dim); margin-inline:auto; max-width:48ch}
+
+/* ---- 4 · Inmersion (video loop de fondo) ---- */
+.inmersion{min-height:90svh; display:grid; place-items:center; overflow:hidden;
+  isolation:isolate; background:var(--mar)}
+.inmersion__media{position:absolute; inset:0; z-index:-2}
+.inmersion__video,.inmersion__media img{width:100%; height:100%; object-fit:cover}
+.inmersion::after{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(rgba(20,17,13,.5), rgba(20,17,13,.32) 50%, rgba(20,17,13,.6))}
+.inmersion__copy{text-align:center; max-width:34rem}
+.inmersion__copy h2{font-size:clamp(2.2rem,1.2rem + 4vw,4.6rem); color:var(--arena);
+  text-shadow:0 2px 30px rgba(0,0,0,.4)}
+/* Ancho fijo en CSS (regla solo-transform): la animacion "dibuja" la regla con
+   scaleX, nunca tocando width. Sin-JS / reduced-motion: scaleX:1 por defecto -> ancho completo. */
+.inmersion__rule{display:block; width:120px; height:2px; margin:0 auto 2rem;
+  background:var(--solar)}
+
+/* ---- 5 · Cierre / CTA ---- */
+.cierre{min-height:100svh; display:grid; place-items:center; overflow:hidden;
+  isolation:isolate; padding-block:clamp(5rem,12vh,9rem); text-align:center}
+.cierre__media{position:absolute; inset:-8% 0; z-index:-2; will-change:transform}
+.cierre__media picture,.cierre__media img{width:100%; height:100%; object-fit:cover}
+.cierre::after{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:radial-gradient(110% 90% at 50% 60%, rgba(20,17,13,.35), rgba(20,17,13,.78) 100%)}
+.cierre__inner{max-width:40rem}
+.cierre__claim{font-size:clamp(2.4rem,1.2rem + 4.6vw,5rem)}
+.cierre__lead{color:var(--arena-dim); margin-inline:auto; max-width:40ch}
+.cta--lg{margin-top:1.4rem; padding:1.1rem 2rem; font-size:1.05rem}
+.cierre__phone{margin-top:1.4rem; font-size:.9rem; color:var(--arena-dim)}
+.cierre__phone a{color:var(--solar-2); text-decoration:none}
+.cierre__phone a:hover{text-decoration:underline}
+
+/* ---- Footer ---- */
+.footer{background:var(--noche); padding:clamp(3rem,8vh,5rem) 0 3rem; border-top:1px solid rgba(217,164,65,.18)}
+.footer__inner{display:grid; gap:1rem; text-align:center; place-items:center}
+.footer__tag{color:var(--arena-dim); margin:0}
+.footer__links{display:flex; gap:1.4rem}
+.footer__links a{text-decoration:none; color:var(--arena-dim); font-size:.86rem}
+.footer__links a:hover{color:var(--arena)}
+.footer__legal{color:var(--salvia); font-size:.78rem; margin:.6rem 0 0}
+
+/* =============================================================================
+   MODO DEMO (placeholder) — se activa cuando un asset NO esta "ready".
+   El resolver (assets.js) anade .is-demo + data-demo-label al contenedor del
+   asset. Visualmente claro de que es un hueco. NUNCA va a produccion (AC-DEMO-2).
+   ============================================================================= */
+.is-demo{position:relative; background:
+    repeating-linear-gradient(45deg, rgba(217,164,65,.08) 0 14px, transparent 14px 28px),
+    linear-gradient(135deg, var(--mar), var(--noche-2));
+  min-height:200px; border:1px dashed rgba(217,164,65,.5); border-radius:8px;}
+.is-demo > picture,.is-demo > img,.is-demo .media-frame img,.is-demo video{opacity:0 !important}
+.is-demo::after{
+  content:attr(data-demo-label); position:absolute; inset:0; display:grid; place-items:center;
+  text-align:center; padding:1rem; color:var(--solar-2);
+  font-family:var(--ff-text); font-size:.82rem; letter-spacing:.12em; text-transform:uppercase;
+}
+
+/* =============================================================================
+   ESTADOS DE ANIMACION (solo cuando el JS los activa, y NUNCA con reduced-motion).
+   El JS pone .js-anim en <html> antes de aplicar estos. Sin .js-anim, todo
+   permanece visible (estado base). Aqui se definen los estados INICIALES desde
+   los que GSAP arranca; GSAP los lleva a su estado final (visible) al scrollear.
+   Esto evita FOUC: el JS oculta via clase, no via gsap.set en flash.
+   ============================================================================= */
+html.js-anim .reveal{opacity:0; transform:translateY(28px)}
+html.js-anim .hero-title .reveal{transform:translateY(105%)}
+html.js-anim .manifiesto__text .m-line{opacity:.12; transform:none}
+
+/* =============================================================================
+   prefers-reduced-motion (AC-PE-2): se desactiva TODO el scroll-jacking.
+   - Anula cualquier estado inicial de animacion -> todo visible y completo.
+   - Sin transiciones de hover bruscas.
+   - El JS (reduced-motion.js) ademas NO inicializa Lenis/ScrollTrigger.
+   ============================================================================= */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important; animation-iteration-count:1 !important;
+    transition-duration:.001ms !important; scroll-behavior:auto !important;
+  }
+  html.js-anim .reveal,
+  html.js-anim .hero-title .reveal,
+  html.js-anim .manifiesto__text .m-line{opacity:1 !important; transform:none !important}
+  .hero__media img{transform:none}
+  .inmersion__rule{width:120px}
+}

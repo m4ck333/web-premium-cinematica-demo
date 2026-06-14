@@ -1,0 +1,21 @@
+# Dependencias (no se versionan: zero-build, libs via CDN)
+node_modules/
+
+# Artefactos temporales / build (no hay build por defecto)
+dist/
+vendor/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Secretos (NUNCA versionar)
+.env
+.env.*
+*.pem
+*.key
+credentials*

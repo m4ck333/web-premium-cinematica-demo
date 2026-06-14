@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solaria Retreat — Santuario de bienestar costero en la Costa Brava</title>
+  <meta name="description" content="Solaria Retreat: un santuario de bienestar costero en la Costa Brava. Donde el dia se desacelera. Luz dorada, mar en calma y rituales serenos.">
+  <meta name="theme-color" content="#14110d">
+  <link rel="canonical" href="https://solaria-retreat.example/">
+
+  <!-- Favicon SVG inline (data URI): arco solar sobre linea de horizonte (isotipo de marca).
+       Cero raster, cero peticion extra. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='20'%20fill='%2314110d'/%3E%3Cpath%20d='M22%2062a28%2028%200%200%201%2056%200'%20fill='none'%20stroke='%23d9a441'%20stroke-width='6'%20stroke-linecap='round'/%3E%3Cline%20x1='18'%20y1='74'%20x2='82'%20y2='74'%20stroke='%23e9c071'%20stroke-width='5'%20stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="Solaria Retreat — Donde el dia se desacelera">
+  <meta property="og:description" content="Santuario de bienestar costero en la Costa Brava. Luz dorada, mar en calma y rituales serenos.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:image" content="https://m4ck333.github.io/web-premium-cinematica-demo/assets/cta-horizonte.webp">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Red: precalentar conexiones a fuentes y al CDN del motor de scroll -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <!-- Precarga del hero (LCP visual de fondo) sin bloquear el LCP textual -->
+  <link rel="preload" as="image" href="assets/hero-cala.avif" type="image/avif" fetchpriority="high">
+
+  <!-- Fuentes no render-blocking: preload + swap a stylesheet onload (fallback noscript).
+       El LCP es texto; no debe esperar a la fuente web (font-display: swap en la URL). -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap"></noscript>
+
+  <!-- ====================================================================
+       Import map: GSAP 3.12 + ScrollTrigger + Lenis via CDN ESM (jsDelivr) con SRI.
+       El navegador bloquea la carga si el hash del modulo de ENTRADA no cuadra.
+
+       NOTA SRI (1) — alcance: el campo "integrity" del import map solo lo
+       verifican motores Chromium/Edge (target primario del piloto: Brave).
+       Firefox IGNORA "integrity" y carga los modulos SIN comprobacion SRI.
+       Decision consciente para este piloto estatico (mismo criterio que B2);
+       si se ampliara el soporte a Firefox como navegador critico, habria que
+       servir las libs desde origen propio (vendor/) con SRI en <script>.
+
+       NOTA SRI (2) — ESM con sub-imports relativos: gsap/index.js y
+       ScrollTrigger.js importan internamente ./gsap-core.js, ./CSSPlugin.js,
+       ./Observer.js. El import map solo puede dar SRI a los especificadores
+       "bare" de entrada (gsap, gsap/ScrollTrigger), NO a esos sub-imports
+       relativos resueltos por el propio CDN. Lenis (lenis.mjs) SI es un bundle
+       autocontenido sin imports, asi que su SRI es total. Limitacion inherente
+       del CDN ESM; el mitigante completo (SRI de cada fichero) requeriria el
+       fallback documentado: bundle a vendor/. Aceptado para B1.
+       ==================================================================== -->
+  <script type="importmap">
+  {
+    "imports": {
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
+      "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js",
+      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.mjs"
+    },
+    "integrity": {
+      "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js": "sha384-CXonANN5Q5Pae0kOCXGnbY2891Skh1oEA3KdyFrgl5A+9HbgTfL39dJzkIbDN/y8",
+      "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js": "sha384-gQoSR8BUxPDyuyi3r75CEtTsZkgA9ktP4EQxwlzaX7F2K2EHNjVzMto9jPeHMNDR",
+      "https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.mjs": "sha384-DTUmM2HJA8H1qJ1vcJzumeGgL9wyvEx300Ht7u0PXHnEmFO2G/qWsSIH+7g0McCZ"
+    }
+  }
+  </script>
+
+  <!-- ====================================================================
+       CSS critico inline (above-the-fold: tokens, tipografia, hero, layout
+       base). Garantiza LCP textual rapido y estado base SIN-JS completo.
+       El resto del estilo vive en css/styles.css.
+       ==================================================================== -->
+  <style>
+    :root{
+      --noche:#14110d; --noche-2:#211b14; --arena:#f3ece0; --arena-dim:#cbbfad;
+      --lino:#e4d8c4; --solar:#d9a441; --solar-2:#e9c071; --salvia:#6f7d63; --mar:#3c5a63;
+      --maxw:1200px; --gut:clamp(1.25rem,5vw,4rem);
+      --ff-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+      --ff-text:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{
+      margin:0; background:var(--noche); color:var(--arena);
+      font-family:var(--ff-text); font-size:clamp(1rem,.55rem + .7vw,1.125rem);
+      line-height:1.7; font-weight:400; -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+    img,video,svg{display:block; max-width:100%}
+    a{color:inherit}
+    .wrap{width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--gut)}
+    .eyebrow{
+      font-family:var(--ff-text); font-weight:500; text-transform:uppercase;
+      letter-spacing:.28em; font-size:.74rem; color:var(--solar);
+      margin:0 0 1.4rem;
+    }
+    /* Skip link accesible */
+    .skip{position:absolute; left:-9999px; top:0; background:var(--solar); color:var(--noche);
+      padding:.6rem 1rem; z-index:1000; border-radius:0 0 6px 0; font-weight:500}
+    .skip:focus{left:0}
+    :focus-visible{outline:2px solid var(--solar-2); outline-offset:3px; border-radius:2px}
+
+    /* ---- HERO (critico para LCP) ---- */
+    .hero{position:relative; min-height:100svh; display:flex; align-items:center;
+      overflow:hidden; isolation:isolate}
+    .hero__media{position:absolute; inset:0; z-index:-2; overflow:hidden}
+    .hero__media picture,.hero__media img{width:100%; height:100%; object-fit:cover}
+    .hero__media img{transform:scale(1.06); transform-origin:50% 45%}
+    /* Vignette + degradado editorial para fundir el texto sobre la imagen */
+    .hero::after{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+      background:
+        linear-gradient(90deg, rgba(20,17,13,.86) 0%, rgba(20,17,13,.55) 38%, rgba(20,17,13,.12) 72%, rgba(20,17,13,.34) 100%),
+        radial-gradient(120% 90% at 30% 50%, transparent 40%, rgba(20,17,13,.6) 100%);}
+    .hero-inner{position:relative; max-width:42rem}
+    .hero h1{
+      font-family:var(--ff-display); font-weight:500; font-style:normal;
+      font-size:clamp(2.7rem,1.2rem + 6vw,6rem); line-height:1.02; letter-spacing:-.01em;
+      margin:0 0 1.6rem; color:var(--arena);
+    }
+    .hero h1 .line{display:block; overflow:hidden}
+    .hero .lead{max-width:34rem; color:var(--arena-dim); margin:0 0 2.2rem;
+      font-size:clamp(1.05rem,.7rem + .8vw,1.3rem)}
+    .cta{
+      display:inline-flex; align-items:center; gap:.6rem; background:var(--solar);
+      color:var(--noche); font-weight:500; text-decoration:none;
+      padding:.95rem 1.7rem; border-radius:999px; letter-spacing:.01em;
+      transition:transform .35s ease, background-color .35s ease, box-shadow .35s ease;
+      will-change:transform;
+    }
+    .cta:hover{background:var(--solar-2); box-shadow:0 10px 30px -12px rgba(217,164,65,.6)}
+    .cta svg{width:1em; height:1em}
+    .scroll-hint{display:inline-flex; align-items:center; gap:.55rem; margin-top:2.6rem;
+      font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:var(--arena-dim)}
+    .scroll-hint i{width:1px; height:34px; background:linear-gradient(var(--solar),transparent);
+      display:inline-block}
+
+    /* ---- Logo / brand mark ---- */
+    .brand{display:inline-flex; align-items:center; gap:.6rem; text-decoration:none;
+      color:var(--arena); font-family:var(--ff-display); font-size:1.2rem; letter-spacing:.32em;
+      font-weight:600; text-transform:uppercase}
+    .brand svg{width:1.5rem; height:1.5rem; flex:none}
+
+    /* Estado base SIN-JS: TODO el contenido animable empieza visible.
+       JS quita .no-js de <html> y entonces (solo si procede) aplica estados iniciales. */
+    .reveal{opacity:1; transform:none}
+  </style>
+
+  <!-- Hoja completa (no critica). -->
+  <link rel="stylesheet" href="./css/styles.css">
+
+  <!-- JSON-LD: Resort / LocalBusiness minimal para SEO. -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Resort",
+    "name":"Solaria Retreat",
+    "description":"Santuario de bienestar costero en la Costa Brava. Donde el dia se desacelera.",
+    "url":"https://solaria-retreat.example/",
+    "image":"https://solaria-retreat.example/assets/cta-horizonte.webp",
+    "address":{"@type":"PostalAddress","addressRegion":"Costa Brava","addressCountry":"ES"},
+    "amenityFeature":[
+      {"@type":"LocationFeatureSpecification","name":"Rituales de bienestar"},
+      {"@type":"LocationFeatureSpecification","name":"Arquitectura de piedra"}
+    ]
+  }
+  </script>
+</head>
+
+<body class="no-js-fallback">
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#main" aria-label="Solaria Retreat, inicio">
+      <svg viewBox="0 0 100 100" role="img" aria-label="Isotipo Solaria: arco solar sobre el horizonte" focusable="false">
+        <path d="M22 62a28 28 0 0 1 56 0" fill="none" stroke="#d9a441" stroke-width="6" stroke-linecap="round"/>
+        <line x1="18" y1="74" x2="82" y2="74" stroke="#e9c071" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <span>Solaria</span>
+    </a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#manifiesto">Manifiesto</a>
+      <a href="#rituales">Rituales</a>
+      <a href="#lugar">El lugar</a>
+      <a href="#cta">Reservar</a>
+    </nav>
+    <a class="nav-cta" href="#cta">Reservar</a>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== 0 · HERO ===== -->
+    <!-- LCP = el <h1> en texto, pintado por CSS inline de inmediato.
+         La imagen hero es FONDO (no es el LCP element). -->
+    <section class="hero" id="hero" aria-label="Portada">
+      <div class="hero__media" aria-hidden="true" data-asset-id="hero-cala" data-hero="true">
+        <!-- Markup base sin-JS (AC-PE-1): picture presente con AVIF+WebP y src por defecto.
+             El resolver puede re-inyectar desde el manifest, pero esto ya es valido sin JS. -->
+        <picture>
+          <source type="image/avif" srcset="assets/hero-cala.avif">
+          <source type="image/webp" srcset="assets/hero-cala.webp">
+          <img src="assets/hero-cala.webp" alt="" width="1344" height="768"
+               fetchpriority="high" decoding="async">
+        </picture>
+      </div>
+
+      <div class="wrap hero-inner">
+        <p class="eyebrow reveal">Solaria Retreat &middot; Costa Brava</p>
+        <h1 class="hero-title">
+          <span class="line"><span class="reveal">Donde el dia</span></span>
+          <span class="line"><span class="reveal">se desacelera</span></span>
+        </h1>
+        <p class="lead reveal">Un santuario costero donde la luz se vuelve lenta. Respira el mar en
+          calma, la piedra tibia y el silencio. Regresa a ti.</p>
+        <a class="cta reveal" href="#cta" data-cta>
+          Reservar tu retiro
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <span class="scroll-hint reveal" aria-hidden="true"><i></i> Desliza</span>
+      </div>
+    </section>
+
+    <!-- ===== 1 · MANIFIESTO (pin) ===== -->
+    <section class="manifiesto" id="manifiesto" aria-label="Manifiesto">
+      <div class="wrap">
+        <p class="eyebrow reveal">Manifiesto</p>
+        <h2 class="manifiesto__text" data-manifiesto>
+          <span class="m-line reveal">No venimos a llenar el dia.</span>
+          <span class="m-line reveal">Venimos a vaciarlo:</span>
+          <span class="m-line reveal">a dejar que el mar marque el ritmo,</span>
+          <span class="m-line reveal">que la luz dorada decida la hora,</span>
+          <span class="m-line reveal">que el cuerpo recuerde la calma.</span>
+        </h2>
+      </div>
+    </section>
+
+    <!-- ===== 2 · RITUALES (reveal escalonado + imagen vertical con parallax) ===== -->
+    <section class="rituales" id="rituales" aria-label="Rituales">
+      <div class="wrap rituales__grid">
+        <div class="rituales__media" data-parallax data-speed="-0.12">
+          <figure class="media-frame" data-asset-id="ritual-piedra">
+            <picture>
+              <source type="image/avif" srcset="assets/ritual-piedra.avif">
+              <source type="image/webp" srcset="assets/ritual-piedra.webp">
+              <img src="assets/ritual-piedra.webp"
+                   alt="Detalle de piedras calientes y lino sobre superficie de caliza, ritual de bienestar"
+                   width="896" height="1152" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </div>
+
+        <div class="rituales__copy">
+          <p class="eyebrow reveal">Tres rituales</p>
+          <h2 class="reveal">El dia, en tres tiempos.</h2>
+          <ol class="ritual-list">
+            <li class="ritual reveal">
+              <span class="ritual__num">01</span>
+              <h3>Agua</h3>
+              <p>Al amanecer, el cuerpo entra en el mar en calma. La temperatura despierta sin
+                prisa; la sal devuelve el contorno.</p>
+            </li>
+            <li class="ritual reveal">
+              <span class="ritual__num">02</span>
+              <h3>Piedra</h3>
+              <p>Al mediodia, la piedra caliente sobre la espalda. El peso tibio que afloja lo que
+                el invierno apreto.</p>
+            </li>
+            <li class="ritual reveal">
+              <span class="ritual__num">03</span>
+              <h3>Silencio</h3>
+              <p>Al atardecer, nada. Solo la luz cayendo y el horizonte. El ritual final es no
+                hacer nada, del todo.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3 · EL LUGAR (parallax multicapa) ===== -->
+    <section class="lugar" id="lugar" aria-label="El lugar">
+      <div class="lugar__media" data-parallax data-speed="-0.2">
+        <figure class="media-frame media-frame--wide" data-asset-id="arquitectura-luz">
+          <picture>
+            <source type="image/avif" srcset="assets/arquitectura-luz.avif">
+            <source type="image/webp" srcset="assets/arquitectura-luz.webp">
+            <img src="assets/arquitectura-luz.webp"
+                 alt="Interior minimalista de piedra con haz de luz solar de tarde atravesando el espacio"
+                 width="1248" height="832" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+      </div>
+      <div class="wrap lugar__copy" data-parallax data-speed="0.06">
+        <p class="eyebrow reveal">El lugar</p>
+        <h2 class="reveal">Piedra, luz y mar. Nada mas.</h2>
+        <p class="reveal">Solaria es caliza viva, cal y madera de deriva. Espacios donde la luz de
+          tarde entra en diagonal y se queda. Construido para que el dia no tenga aristas: solo
+          superficies tibias y la presencia constante del mar.</p>
+        <p class="reveal">Doce estancias. Ningun ruido. Una arquitectura pensada para que el cuerpo
+          baje el volumen.</p>
+      </div>
+    </section>
+
+    <!-- ===== 4 · INMERSION (video loop de fondo) ===== -->
+    <section class="inmersion" id="inmersion" aria-label="Inmersion">
+      <div class="inmersion__media" aria-hidden="true">
+        <video data-asset-id="loop-agua" class="inmersion__video"
+               muted loop playsinline preload="metadata"
+               poster="assets/cta-horizonte.avif"
+               width="1366" height="768">
+          <source src="assets/loop-agua.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="wrap inmersion__copy">
+        <span class="inmersion__rule" data-rule aria-hidden="true"></span>
+        <h2 class="reveal">El agua no tiene prisa.<br>Aprende de ella.</h2>
+      </div>
+    </section>
+
+    <!-- ===== 5 · CTA / cierre ===== -->
+    <section class="cierre" id="cta" aria-label="Reserva">
+      <div class="cierre__media" data-parallax data-speed="-0.1">
+        <picture data-asset-id="cta-horizonte">
+          <source type="image/avif" srcset="assets/cta-horizonte.avif">
+          <source type="image/webp" srcset="assets/cta-horizonte.webp">
+          <img src="assets/cta-horizonte.webp"
+               alt="Horizonte marino al atardecer desde una terraza de piedra, calma absoluta"
+               width="1344" height="768" loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <div class="wrap cierre__inner">
+        <p class="eyebrow reveal">Tu retiro</p>
+        <h2 class="cierre__claim reveal">Reserva un dia<br>que dure mas.</h2>
+        <p class="reveal cierre__lead">Estancias limitadas, por temporada. Escribenos y disenamos
+          tu retiro a la medida de tu calma.</p>
+        <a class="cta cta--lg reveal" href="mailto:hola@solaria-retreat.example?subject=Reserva%20Solaria%20Retreat" data-cta>
+          Escribir a Solaria
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <p class="reveal cierre__phone">o llama al <a href="tel:+34600000000">+34 600 000 000</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <a class="brand" href="#main" aria-label="Solaria Retreat, inicio">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Isotipo Solaria" focusable="false">
+          <path d="M22 62a28 28 0 0 1 56 0" fill="none" stroke="#d9a441" stroke-width="6" stroke-linecap="round"/>
+          <line x1="18" y1="74" x2="82" y2="74" stroke="#e9c071" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span>Solaria</span>
+      </a>
+      <p class="footer__tag">Santuario de bienestar costero &middot; Costa Brava (caso ficticio).</p>
+      <nav class="footer__links" aria-label="Pie">
+        <a href="#manifiesto">Manifiesto</a>
+        <a href="#rituales">Rituales</a>
+        <a href="#cta">Reservar</a>
+      </nav>
+      <p class="footer__legal">&copy; 2026 Solaria Retreat &middot; Piloto interno de demostracion
+        (caso ficticio). Imagenes generadas por IA.</p>
+    </div>
+  </footer>
+
+  <!-- Entry ES module. La pagina ya es completa y legible sin esto (progressive enhancement). -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

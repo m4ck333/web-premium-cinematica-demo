@@ -1,0 +1,7 @@
+{
+  "hero-cala":        { "id": "hero-cala",        "src": "assets/hero-cala.avif",        "srcWebp": "assets/hero-cala.webp",        "type": "image", "estado": "ready", "ratio": "16:9", "width": 1344, "height": 768,  "alt": "Cala mediterranea al amanecer, luz dorada rasante sobre el agua en calma" },
+  "ritual-piedra":    { "id": "ritual-piedra",    "src": "assets/ritual-piedra.avif",    "srcWebp": "assets/ritual-piedra.webp",    "type": "image", "estado": "ready", "ratio": "4:5",  "width": 896,  "height": 1152, "alt": "Detalle de piedras calientes y lino sobre superficie de caliza, ritual de bienestar" },
+  "arquitectura-luz": { "id": "arquitectura-luz", "src": "assets/arquitectura-luz.avif", "srcWebp": "assets/arquitectura-luz.webp", "type": "image", "estado": "ready", "ratio": "3:2",  "width": 1248, "height": 832,  "alt": "Interior minimalista de piedra con haz de luz solar de tarde atravesando el espacio" },
+  "cta-horizonte":    { "id": "cta-horizonte",    "src": "assets/cta-horizonte.avif",    "srcWebp": "assets/cta-horizonte.webp",    "type": "image", "estado": "ready", "ratio": "16:9", "width": 1344, "height": 768,  "alt": "Horizonte marino al atardecer desde una terraza de piedra, calma absoluta" },
+  "loop-agua":        { "id": "loop-agua",        "src": "assets/loop-agua.mp4",         "type": "video", "estado": "ready", "ratio": "16:9", "width": 1366, "height": 768,  "poster": "assets/cta-horizonte.avif", "alt": "Superficie de agua en calma con reflejos solares moviendose lentamente" }
+}
